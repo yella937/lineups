@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINEUPS — Orbital Replay</title>
+
+  <!-- CesiumJS from CDN -->
+  <script src="https://cesium.com/downloads/cesiumjs/releases/1.118/Build/Cesium/Cesium.js"></script>
+  <link href="https://cesium.com/downloads/cesiumjs/releases/1.118/Build/Cesium/Widgets/widgets.css" rel="stylesheet" />
+
+  <link rel="stylesheet" href="/src/style.css" />
+</head>
+<body>
+  <div id="cesiumContainer"></div>
+
+  <!-- HUD overlay -->
+  <div id="hud">
+    <div id="hud-title">
+      <span class="mono">LINEUPS</span>
+      <span class="subtitle">orbital / strike replay</span>
+    </div>
+
+    <div id="timeline-container">
+      <div id="time-display">
+        <span id="current-time-label">T+00:00:00</span>
+        <span id="utc-label"></span>
+      </div>
+      <input type="range" id="timeline" min="0" max="100" value="0" step="0.1" />
+      <div id="time-markers"></div>
+    </div>
+
+    <div id="controls">
+      <button id="btn-rewind" title="Rewind">⏮</button>
+      <button id="btn-play" title="Play/Pause">▶</button>
+      <button id="btn-fwd" title="Fast forward">⏭</button>
+      <select id="speed-select" title="Playback speed">
+        <option value="1">1×</option>
+        <option value="10">10×</option>
+        <option value="60">60×</option>
+        <option value="300" selected>300×</option>
+        <option value="600">600×</option>
+      </select>
+    </div>
+
+    <div id="layers-panel">
+      <div class="layer-header">LAYERS</div>
+      <label class="layer-row">
+        <input type="checkbox" id="layer-orbital" checked />
+        <span class="layer-dot orbital"></span> Orbital tracks
+      </label>
+      <label class="layer-row">
+        <input type="checkbox" id="layer-strikes" checked />
+        <span class="layer-dot strikes"></span> Strike zones
+      </label>
+      <label class="layer-row">
+        <input type="checkbox" id="layer-footprints" checked />
+        <span class="layer-dot footprints"></span> Sensor footprints
+      </label>
+      <label class="layer-row">
+        <input type="checkbox" id="layer-labels" checked />
+        <span class="layer-dot labels"></span> Labels
+      </label>
+    </div>
+
+    <div id="legend">
+      <div class="layer-header">OPERATORS</div>
+      <div id="legend-items"></div>
+    </div>
+
+    <div id="satellite-info" class="hidden">
+      <div id="sat-name"></div>
+      <div id="sat-operator"></div>
+      <div id="sat-type"></div>
+      <div id="sat-alt"></div>
+      <div id="sat-phase"></div>
+    </div>
+  </div>
+
+  <div id="strike-flash" class="hidden"></div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
