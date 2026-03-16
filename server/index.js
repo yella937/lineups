@@ -76,12 +76,14 @@ app.get('/api/collectors', async (req, res) => {
   const start = req.query.start ? new Date(req.query.start) : new Date(firstStrike.getTime() - 12 * 3600 * 1000)
   const end   = req.query.end   ? new Date(req.query.end)   : new Date(lastStrike.getTime()  + 12 * 3600 * 1000)
 
-  const satsWithTLE = SATELLITE_CATALOG.filter(s => tleCache[s.name] || tleCache[s.tleName])
-    .map(s => ({
-      ...s,
-      tle1: (tleCache[s.name] || tleCache[s.tleName] || {}).tle1,
-      tle2: (tleCache[s.name] || tleCache[s.tleName] || {}).tle2,
-    }))
+  const satsWithTLE = SATELLITE_CATALOG
+    .map(s => {
+      // Celestrak names are uppercase; catalog.tleName matches that casing.
+      // Classified approx TLEs are keyed by catalog.name exactly.
+      const tle = tleCache[s.tleName] || tleCache[s.name]
+      return tle ? { ...s, tle1: tle.tle1, tle2: tle.tle2 } : null
+    })
+    .filter(Boolean)
     .filter(s => s.tle1 && s.tle2)
 
   const collectors = findCollectors(satsWithTLE, STRIKE_EVENTS.zones, start, end)

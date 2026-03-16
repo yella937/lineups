@@ -136,10 +136,12 @@ export function findCollectors(satellites, strikeZones, windowStartTime, windowE
   for (const sat of satellites) {
     const { tle1, tle2, name, operator, type, classification } = sat
 
-    // Check passes over each strike zone
+    // Check passes over each strike zone; compute ground track once only if needed
+    let groundTrack = null
     for (const zone of strikeZones) {
       const passes = computePasses(tle1, tle2, zone.lat, zone.lon, windowStartTime, windowEndTime, 5)
       if (passes.length > 0) {
+        if (!groundTrack) groundTrack = computeGroundTrack(tle1, tle2, windowStartTime, windowEndTime)
         collectors.push({
           name,
           operator,
@@ -147,7 +149,7 @@ export function findCollectors(satellites, strikeZones, windowStartTime, windowE
           classification,
           zone: zone.name,
           passes,
-          groundTrack: computeGroundTrack(tle1, tle2, windowStartTime, windowEndTime),
+          groundTrack,
         })
       }
     }
