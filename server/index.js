@@ -10,6 +10,8 @@ import { fetchTLEsByNoradId, parseTLEText, TRACKED_NORAD_IDS, CLASSIFIED_APPROX_
 import { findCollectors, computeGroundTrack } from './passes.js'
 import { SATELLITE_CATALOG } from './catalog.js'
 import { STRIKE_EVENTS }     from './strikes.js'
+import dvpRoutes             from './dvp/routes.js'
+import { init as dvpInit }   from './dvp/scheduler.js'
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url))
 const app = express()
@@ -41,6 +43,9 @@ async function refreshTLEs() {
     }
   }
 }
+
+// ── DVP Routes ───────────────────────────────────────────────────────────────
+app.use('/api/dvp', dvpRoutes)
 
 // ── Routes ──────────────────────────────────────────────────────────────────
 
@@ -122,6 +127,7 @@ const PORT = process.env.PORT || 3001
 app.listen(PORT, async () => {
   console.log(`[server] Listening on http://localhost:${PORT}`)
   await refreshTLEs()
+  dvpInit()  // Boot DVP pipeline (hydrates from disk, refreshes if stale)
 })
 
 // Refresh every 6 hours

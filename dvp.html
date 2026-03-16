@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LINEUPS — Dynamic DVP Betting Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- ── Header ─────────────────────────────────────────────────────────── -->
+  <header class="header">
+    <div class="header-title">
+      <h1>LINEUPS <span style="color:var(--text-muted);font-weight:400">/ DVP</span></h1>
+      <span class="badge">NBA</span>
+      <span class="badge" style="margin-left:2px">DK SCORING</span>
+    </div>
+    <div class="header-actions">
+      <div class="status-text">
+        <span class="status-dot idle" id="status-dot"></span>
+        <span id="status-text">Initialising…</span>
+      </div>
+      <button class="refresh-btn" id="refresh-btn">↻ Refresh</button>
+    </div>
+  </header>
+
+  <!-- ── Layout ─────────────────────────────────────────────────────────── -->
+  <div class="layout">
+
+    <!-- Sidebar: angle list -->
+    <aside class="sidebar">
+      <div class="section-header">
+        <span class="section-title">Today's Betting Angles</span>
+      </div>
+
+      <!-- Position filter -->
+      <div class="filters">
+        <button class="filter-btn active" data-filter-type="pos" data-filter-value="ALL">All</button>
+        <button class="filter-btn pos-G" data-filter-type="pos" data-filter-value="G">G</button>
+        <button class="filter-btn pos-F" data-filter-type="pos" data-filter-value="F">F</button>
+        <button class="filter-btn pos-C" data-filter-type="pos" data-filter-value="C">C</button>
+      </div>
+
+      <!-- Tier filter -->
+      <div class="filters" style="padding-top:0">
+        <button class="filter-btn active" data-filter-type="tier" data-filter-value="ALL">All tiers</button>
+        <button class="filter-btn" data-filter-type="tier" data-filter-value="EXPLOITABLE"
+                style="color:var(--exploitable)">Exploitable</button>
+        <button class="filter-btn" data-filter-type="tier" data-filter-value="AVERAGE"
+                style="color:var(--average)">Average</button>
+        <button class="filter-btn" data-filter-type="tier" data-filter-value="STRONG"
+                style="color:var(--strong)">Strong</button>
+      </div>
+
+      <!-- Angle cards injected here -->
+      <div class="angle-list" id="angle-list">
+        <div class="loading-overlay">
+          <div class="spinner"></div>
+          <span>Loading angles…</span>
+        </div>
+      </div>
+    </aside>
+
+    <!-- Main panel: detail view -->
+    <main class="main-panel">
+      <div id="detail-panel">
+        <div class="detail-empty">
+          <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+            <path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+          </svg>
+          <p>Select a player to see their full DVP breakdown.</p>
+        </div>
+      </div>
+    </main>
+
+  </div>
+
+  <script type="module" src="/src/dvp/dashboard.js"></script>
+</body>
+</html>
